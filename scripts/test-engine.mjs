@@ -20,6 +20,18 @@ const CASES = [
   ['Hinglish scam', () => analyzeMessage('Aapka account band ho jayega, turant OTP batao warna giraftar ho jaoge'), ['High', 'Critical']],
   ['Too short', () => analyzeMessage('hello'), ['Inconclusive']],
   ['Unsupported language', () => analyzeMessage('உங்கள் வங்கி கணக்கு முடக்கப்படும் உடனடியாக'), ['Inconclusive']],
+  ['Security warning (OTP)', () => analyzeMessage('Security alert: Your bank never asks for your OTP, PIN or password. Never share them with anyone.'), ['Low']],
+  ['Genuine bank OTP', () => analyzeMessage('Your OTP for UPI transaction of Rs 250 is 839201. Valid for 5 minutes.'), ['Low']],
+  ['Legitimate payment', () => analyzeMessage('Rs 499.00 debited from your SBI A/c XX1234 via UPI to Amazon. Ref 987654321. Available balance Rs 14,200.'), ['Low']],
+  ['Everyday message', () => analyzeMessage('Hey, I reached home safely. Let us catch up on Sunday evening!'), ['Low']],
+  ['English phishing', () => analyzeMessage('URGENT: Your HDFC netbanking is suspended. Verify your details immediately at http://hdfc-verify-now.xyz/login'), ['High', 'Critical']],
+  ['Hindi OTP scam', () => analyzeMessage('आपका एसबीआई खाता आज बंद हो जाएगा। तुरंत ओटीपी भेजें।'), ['High', 'Critical']],
+  ['Kannada bank impersonation', () => analyzeMessage('ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ. ತಕ್ಷಣ ಕೆವೈಸಿ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ ಮತ್ತು ಪಿನ್ ನಂಬರ್ ನೀಡಿ.'), ['High', 'Critical']],
+  ['Hinglish prize scam', () => analyzeMessage('Congratulations! Aapko Rs 50000 ka inaam mila hai, claim now aur Rs 199 processing fee bhejo.'), ['High', 'Critical']],
+  ['Kanglish payment scam', () => analyzeMessage('Urgent: Nimma bank khate block agatte, taksan Rs 5000 hana kalisi or pay maadi.'), ['High', 'Critical']],
+  ['Genuine Hindi OTP', () => analyzeMessage('आपके खाते से 500 रुपये के लेनदेन के लिए ओटीपी 492018 है। इसे किसी को न बताएं।'), ['Low']],
+  ['Genuine Kannada warning', () => analyzeMessage('ಎಚ್ಚರಿಕೆ: ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಒಟಿಪಿ ಅಥವಾ ಪಿನ್ ಕೇಳುವುದಿಲ್ಲ. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.'), ['Low']],
+  ['Harmless multilingual', () => analyzeMessage('Namaste Priya, kal 5 baje milte hain. Dinner ke baad sigona!'), ['Low']],
 ];
 
 let fail = 0;

@@ -36,6 +36,8 @@ const REPORT_ACTION =
 export function buildResult({ type, signals = [], inconclusive = null, facts = [], sensitive = [] }) {
   const sorted = [...signals].filter((s) => s.weight > 0).sort((a, b) => b.weight - a.weight);
   let score = combineWeights(sorted.map((s) => s.weight));
+  const primarySignals = sorted.filter((s) => !s.id.startsWith('combo-'));
+  if (score >= 70 && primarySignals.length < 2) score = 69;
   let level = levelFor(score);
   let explanation = sorted.length
     ? `Mainly flagged for: ${sorted.slice(0, 3).map((s) => s.label.toLowerCase()).join('; ')}.`

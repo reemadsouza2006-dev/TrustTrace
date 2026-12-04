@@ -25,19 +25,19 @@ const OTP = L(
   ['ಒಟಿಪಿ']
 );
 const SAFE_NOTICE = L(
-  ["do not share", "don't share", 'never share', 'do not disclose', "don't disclose"],
-  ['साझा न करें', 'शेयर न करें', 'किसी को न बताएं', 'share na karein', 'share mat karo'],
-  ['ಹಂಚಿಕೊಳ್ಳಬೇಡಿ', 'ಯಾರಿಗೂ ಹೇಳಬೇಡಿ']
+  ["do not share", "don't share", 'never share', 'do not disclose', "don't disclose", 'do not reveal', "don't reveal", 'never reveal', 'avoid sharing', 'never asks for', 'will never ask', 'does not ask'],
+  ['साझा न करें', 'शेयर न करें', 'किसी को न बताएं', 'share na karein', 'share mat karo', 'kisi ko na batayein'],
+  ['ಹಂಚಿಕೊಳ್ಳಬೇಡಿ', 'ಯಾರಿಗೂ ಹೇಳಬೇಡಿ', 'yarigu helabedi', 'share madabedi']
 );
 const BANK = L(
   ['bank', 'account', 'sbi', 'hdfc', 'icici', 'axis bank', 'kotak', 'pnb', 'rbi', 'paytm', 'phonepe', 'gpay', 'google pay', 'upi', 'kyc', 'net banking', 'netbanking', 'debit card', 'credit card', 'atm card'],
   ['bank khata', 'khata', 'बैंक', 'केवाईसी', 'खाता', 'खाते', 'डेबिट कार्ड', 'क्रेडिट कार्ड'],
-  ['ಬ್ಯಾಂಕ್', 'ಖಾತೆ', 'ಕೆವೈಸಿ', 'ಡೆಬಿಟ್ ಕಾರ್ಡ್']
+  ['khate', 'nimma khate', 'ಬ್ಯಾಂಕ್', 'ಖಾತೆ', 'ಕೆವೈಸಿ', 'ಡೆಬಿಟ್ ಕಾರ್ಡ್']
 );
 const ACCOUNT_THREAT = L(
   ['blocked', 'suspended', 'deactivated', 'frozen', 'will be closed', 'will expire', 'expired', 'kyc pending', 'pending kyc', 'update kyc', 'kyc update', 'kyc expired', 'verify now', 'restricted'],
   ['band ho', 'block ho', 'band kar', 'kyc update', 'बंद', 'ब्लॉक', 'निलंबित', 'केवाईसी अपडेट', 'अपडेट करें'],
-  ['ಬ್ಲಾಕ್', 'ನಿಷ್ಕ್ರಿಯ', 'ಸ್ಥಗಿತ', 'ಬಂದ್', 'ಕೆವೈಸಿ ಅಪ್‌ಡೇಟ್', 'ಅಪ್ಡೇಟ್']
+  ['block agatte', 'band agatte', 'suspend agide', 'ಬ್ಲಾಕ್', 'ನಿಷ್ಕ್ರಿಯ', 'ಸ್ಥಗಿತ', 'ಬಂದ್', 'ಕೆವೈಸಿ ಅಪ್‌ಡೇಟ್', 'ಅಪ್ಡೇಟ್']
 );
 const GOV = L(
   ['income tax', 'aadhaar', 'aadhar', 'uidai', 'pan card', 'trai', 'cbi', 'customs', 'narcotics', 'police', 'cyber cell', 'cyber crime', 'court', 'ministry', 'government', 'govt', 'pm kisan', 'pm-kisan', 'epfo', 'gst', 'passport', 'rto', 'e-challan', 'challan', 'electricity board', 'electricity bill'],
@@ -47,7 +47,7 @@ const GOV = L(
 const URGENCY = L(
   ['urgent', 'urgently', 'immediately', 'right now', 'act now', 'within 24 hours', 'within 2 hours', 'today only', 'last chance', 'expires today', 'final notice', 'hurry', 'asap', 'without delay'],
   ['turant', 'abhi', 'jaldi', 'fauran', '24 ghante', 'तुरंत', 'अभी', 'जल्दी', 'फौरन', '24 घंटे'],
-  ['tatkshana', 'ತಕ್ಷಣ', 'ಕೂಡಲೇ', 'ಈಗಲೇ', 'ಅರ್ಜೆಂಟ್', '24 ಗಂಟೆ']
+  ['tatkshana', 'taksan', 'eegale', 'koodale', 'ತಕ್ಷಣ', 'ಕೂಡಲೇ', 'ಈಗಲೇ', 'ಅರ್ಜೆಂಟ್', '24 ಗಂಟೆ']
 );
 
 // ---------- rules ----------
@@ -56,7 +56,7 @@ const RULES = [
   { id: 'otp-request', weight: 35, label: 'Asks you to share an OTP', detail: 'Banks, government offices and delivery firms never ask you to read out or forward an OTP.', action: 'Never share an OTP with anyone, even someone claiming to be from your bank or the government.', all: [OTP, SHARE_VERBS], unless: SAFE_NOTICE },
   { id: 'otp-mention', weight: 8, label: 'Mentions an OTP or verification code', detail: 'OTPs are a normal part of banking, but they are exactly what scammers try to obtain.', terms: OTP, unless: SAFE_NOTICE },
   { id: 'credential-request', weight: 35, label: 'Asks for passwords, PIN, CVV or card details', detail: 'No genuine organisation asks for these by message or call.', action: 'Never share passwords, PINs, CVV or card details by message, call or on a link.',
-    all: [L(['password', 'passcode', 'your pin', 'upi pin', 'atm pin', 'mpin', 'm-pin', 'cvv', 'card number', 'card details', 'net banking password', 'login credentials', 'aadhaar number'], ['पासवर्ड', 'सीवीवी', 'कार्ड नंबर', 'पिन नंबर', 'card number batao', 'pin batao'], ['ಪಾಸ್‌ವರ್ಡ್', 'ಪಾಸ್ವರ್ಡ್', 'ಸಿವಿವಿ', 'ಕಾರ್ಡ್ ಸಂಖ್ಯೆ', 'ಪಿನ್ ಸಂಖ್ಯೆ']), ENTRY_VERBS] },
+    all: [L(['password', 'passcode', 'your pin', 'upi pin', 'atm pin', 'mpin', 'm-pin', 'cvv', 'card number', 'card details', 'net banking password', 'login credentials', 'aadhaar number'], ['पासवर्ड', 'सीवीवी', 'कार्ड नंबर', 'पिन नंबर', 'card number batao', 'pin batao'], ['ಪಾಸ್‌ವರ್ಡ್', 'ಪಾಸ್ವರ್ಡ್', 'ಸಿವಿವಿ', 'ಕಾರ್ಡ್ ಸಂಖ್ಯೆ', 'ಪಿನ್ ಸಂಖ್ಯೆ', 'ಪಿನ್ ನಂಬರ್']), ENTRY_VERBS], unless: SAFE_NOTICE },
   { id: 'bank-mention', weight: 12, label: 'Refers to a bank, account, KYC or UPI', detail: 'Scammers often pose as banks or payment apps to look official.', terms: BANK },
   { id: 'account-threat', weight: 24, label: 'Warns your account will be blocked or needs urgent KYC', detail: 'A classic pressure tactic used to make you click a link or share an OTP.', action: 'Contact your bank using the number on your card or the official app, not details from this message.', all: [BANK, ACCOUNT_THREAT] },
   { id: 'gov-impersonation', weight: 18, label: 'Claims to be a government body or official', detail: 'Scammers impersonate police, tax, customs, Aadhaar and utility offices.', action: 'Verify any government notice on its official website or helpline.', terms: GOV },
@@ -148,6 +148,8 @@ const URL_RE = /(?:https?:\/\/|www\.)[^\s<>"'()]+|(?<![@\w.-])(?:[a-z0-9-]+\.)+(
 const extractLinks = (raw) => [...new Set((String(raw).match(URL_RE) || []).map((u) => u.replace(/[.,;:!?]+$/, '')))].slice(0, 5);
 
 const SCRIPT_RE = { hi: /[\u0900-\u097f]/, kn: /[\u0c80-\u0cff]/ };
+const ROMAN_HI_RE = /\b(?:aapka|turant|batao|bhejo|khata|inaam|jeet|paise|namaste|theek|milte|karo|jaldi)\b/i;
+const ROMAN_KN_RE = /\b(?:nimma|khate|heli|kalisi|hana|maadi|taksan|tatkshana|eegale|naale|chennagide|sigona)\b/i;
 const UNSUPPORTED_SCRIPT = /[\u0980-\u09ff\u0a00-\u0a7f\u0b00-\u0bff\u0c00-\u0c7f\u0d00-\u0d7f\u0600-\u06ff\u4e00-\u9fff]/; // Bengali, Gurmukhi, Odia, Tamil, Telugu, Malayalam, Arabic, CJK
 
 // ---------- public API ----------
@@ -182,7 +184,9 @@ export function analyzeMessage(raw, { channel = 'Message' } = {}) {
   for (const c of COMBOS) if (c.needs.every((grp) => grp.some((id) => fired.has(id)))) signals.push({ id: c.id, label: c.label, detail: 'Multiple warning signs together make a scam far more likely.', weight: c.weight });
 
   Object.entries(SCRIPT_RE).forEach(([l, re]) => re.test(text) && langs.add(l));
-  if (!langs.size && /[a-z]{2,}/.test(text)) langs.add('en');
+  if (ROMAN_HI_RE.test(text)) langs.add('hi');
+  if (ROMAN_KN_RE.test(text)) langs.add('kn');
+  if (/[a-z]{2,}/.test(text)) langs.add('en');
   const languages = [...langs].map((l) => LANG_NAME[l]);
 
   const score = combineWeights(signals.map((s) => s.weight));
