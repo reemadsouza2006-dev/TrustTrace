@@ -1,6 +1,6 @@
 // URL analysis orchestrator. Pure string/URL parsing: the address is NEVER fetched or opened.
 import { buildResult, combineWeights } from './riskEngine.js';
-import { BRANDS } from './brands.config.js';
+import { BRANDS, verifiedInstitutions } from './brands.config.js';
 import { parseUrl, registrable } from './domainParse.js';
 import { classifyIp } from './ipCheck.js';
 import { checkUnicode } from './unicodeCheck.js';
@@ -50,11 +50,14 @@ export function checkUrl(raw) {
 
   if (!isIp && RISKY_TLDS.has(tld)) add('risky-tld', `Domain ending ".${tld}" is often used in scams`, 'These endings are cheap or free, and widely abused. This is a hint, not proof.', 20);
 
-  const isVerifiedOfficial = !isIp && BRANDS.some((b) => b.domains.includes(reg));
+  const isVerifiedOfficial =
+    !isIp &&
+    (BRANDS.some((b) => b.domains.includes(reg)) ||
+      verifiedInstitutions.some((inst) => inst.officialDomains.includes(reg)));
   const officialDomain = isIp ? 'unknown' : isVerifiedOfficial ? 'verified' : 'unverified';
 
   if (!isIp) {
-    const typo = checkTyposquat({ registrable: reg, hostname: host, subLabels });
+    const typo = isVerifiedOfficial ? { matched: false } : checkTyposquat({ registrable: reg, hostname: host, subLabels });
     if (typo.matched) {
       brandImpersonation = 'detected';
       add(
@@ -78,10 +81,6 @@ export function checkUrl(raw) {
   if (PATH_WORDS.test(url.pathname.toLowerCase())) add('path-keywords', 'Page path asks you to log in, verify or claim something', 'Check the domain carefully before entering anything.', 6);
   if (url.href.length > 100) add('long-url', 'Very long address', 'Long addresses can hide the real domain or carry tracking tokens.', 8);
 
-  if (officialDomain === 'unverified' && combineWeights(signals.map((s) => s.weight)) < 20) {
-    add('unverified-domain', 'Unverified domain', 'Not on our list of official domains, which is not the same as malicious.', 22);
-  }
-
   const score = Math.min(combineWeights(signals.map((s) => s.weight)), 69);
   return { ok: true, url, assumed, host, registrable: reg, signals, score, officialDomain, brandImpersonation };
 }
@@ -102,6 +101,9 @@ export function analyzeUrl(raw) {
   if (res.score != null && res.score >= 70) {
     res.score = 69;
     res.level = 'High';
+  }
+  if (c.officialDomain === 'unverified' && res.level === 'Low') {
+    res.level = 'Medium';
   }
   res.officialDomain = c.officialDomain;
   res.brandImpersonation = c.brandImpersonation;

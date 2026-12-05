@@ -1,6 +1,6 @@
 // WHATWG URL parsing + compact PSL extraction (offline, zero dependencies).
 const MULTI_TLDS = new Set([
-  'co.in', 'gov.in', 'org.in', 'net.in', 'ac.in', 'nic.in', 'res.in', 'bank.in',
+  'co.in', 'gov.in', 'org.in', 'net.in', 'ac.in', 'edu.in', 'nic.in', 'res.in', 'bank.in',
   'co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'com.au', 'co.za', 'co.jp', 'com.br',
 ]);
 

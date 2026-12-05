@@ -1,4 +1,4 @@
-import { BRANDS } from './brands.config.js';
+import { BRANDS, verifiedInstitutions } from './brands.config.js';
 
 const QWERTY_NEIGHBORS = {
   q: 'wa', w: 'qase', e: 'wsdr', r: 'edft', t: 'rfgy', y: 'tghu', u: 'yhji', i: 'ujko', o: 'iklp', p: 'ol',
@@ -60,7 +60,17 @@ export function checkTyposquat({ registrable, hostname, subLabels = [] }) {
   const regTokens = regName.split('-').filter(Boolean);
   const subTokens = new Set(subLabels.join('.').split(/[.-]/).filter(Boolean));
 
-  for (const brand of BRANDS) {
+  const allEntities = [
+    ...BRANDS,
+    ...verifiedInstitutions.map((inst) => ({
+      id: inst.id,
+      domains: inst.officialDomains,
+      aliases: inst.aliases || [],
+      threshold: 0.78,
+    })),
+  ];
+
+  for (const brand of allEntities) {
     if (brand.domains.includes(registrable)) continue;
     const names = [brand.id, ...(brand.aliases || [])];
 

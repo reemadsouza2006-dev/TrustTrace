@@ -111,3 +111,20 @@ export const BRANDS = [
   b('cybercrime', ['cybercrime.gov.in'], 'government'),
   b('epfo', ['epfindia.gov.in'], 'government', { aliases: ['epfindia'] }),
 ];
+
+export const verifiedInstitutions = [
+  {
+    id: 'aiet',
+    name: "Alva's Institute of Engineering & Technology",
+    type: 'education',
+    officialDomains: ['aiet.org.in', 'aiet.edu.in'],
+    aliases: ['aiet', "alva's institute"],
+  },
+  {
+    id: 'ajiet',
+    name: 'A J Institute of Engineering & Technology',
+    type: 'education',
+    officialDomains: ['ajiet.edu.in'],
+    aliases: ['ajiet', 'a j institute'],
+  },
+];

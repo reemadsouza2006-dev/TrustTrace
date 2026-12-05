@@ -20,15 +20,21 @@ export default function UrlScanner({ onRecordScan }) {
   const [scanning, setScanning] = useState(false);
 
   useEffect(() => {
-    try {
-      const prefill = window.sessionStorage?.getItem('trusttrace.prefillUrl');
-      if (prefill) {
-        window.sessionStorage.removeItem('trusttrace.prefillUrl');
-        setValue(prefill);
+    const checkPrefill = () => {
+      try {
+        const prefill = window.sessionStorage?.getItem('trusttrace.prefillUrl');
+        if (prefill) {
+          window.sessionStorage.removeItem('trusttrace.prefillUrl');
+          setValue(prefill);
+          setOut(null);
+        }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
+    };
+    checkPrefill();
+    window.addEventListener('hashchange', checkPrefill);
+    return () => window.removeEventListener('hashchange', checkPrefill);
   }, []);
 
   const run = (e) => {

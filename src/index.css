@@ -24,10 +24,39 @@ body {
   color: #E2E9E8;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 :focus-visible { outline: 2px solid #38A89B; outline-offset: 2px; }
 ::selection { background: rgba(56, 168, 155, 0.25); }
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select,
+[contenteditable="true"] {
+  color: #E2E9E8;
+  background-color: #091516;
+  caret-color: #38A89B;
+}
+input:not([type="checkbox"]):not([type="radio"])::placeholder,
+textarea::placeholder {
+  color: #91A3A0;
+  opacity: 1;
+}
+input:not([type="checkbox"]):not([type="radio"]):disabled,
+textarea:disabled,
+select:disabled {
+  color: #91A3A0;
+  opacity: 0.7;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #E2E9E8;
+  -webkit-box-shadow: 0 0 0 1000px #091516 inset;
+  caret-color: #38A89B;
+}
 
 /* Minimal SOC Panels */
 .glass-card {
@@ -171,4 +200,25 @@ html.tt-cursor-on embed {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.tt-landing-snap, html.tt-app-snap { scroll-snap-type: none !important; scroll-behavior: auto !important; }
+}
+
+html.tt-landing-snap,
+html.tt-app-snap {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+}
+@media (min-width: 768px) and (pointer: fine) {
+  html.tt-landing-snap,
+  html.tt-app-snap {
+    scroll-snap-type: y mandatory;
+  }
+}
+.tt-landing-section,
+.tt-app-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: var(--nav-h);
 }

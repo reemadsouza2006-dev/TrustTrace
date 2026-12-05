@@ -31,8 +31,21 @@ function LanguageSelector() {
 }
 
 function Brand({ tagline }) {
+  const goHome = (e) => {
+    e.preventDefault();
+    if (window.location.hash) {
+      window.location.hash = '';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <a href="#home" className="group flex shrink-0 items-center gap-3 text-white">
+    <a
+      href="#"
+      onClick={goHome}
+      aria-label="Trust Trace — Return to Landing page"
+      className="group flex shrink-0 items-center gap-3 text-white"
+    >
       <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#38A89B]/40 bg-[#0D1B1C]">
         <Shield size={18} className="text-[#38A89B]" aria-hidden />
       </span>
