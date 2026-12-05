@@ -54,8 +54,8 @@ export default function DashboardCharts({ history = [] }) {
         {/* 1. Donut Chart */}
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">Risk Distribution</h3>
-            <PieChart size={16} className="text-[#7357C8]" aria-hidden />
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">Risk Distribution</h3>
+            <PieChart size={16} className="text-[#38A89B]" aria-hidden />
           </div>
           <div className="mt-4 flex items-center gap-4">
             <svg viewBox="0 0 100 100" className="h-24 w-24 shrink-0 -rotate-90" role="img" aria-label="Risk distribution donut chart">
@@ -96,21 +96,21 @@ export default function DashboardCharts({ history = [] }) {
         {/* 2. Line Graph */}
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">Scan Activity</h3>
-            <Activity size={16} className="text-[#C74747]" aria-hidden />
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">Scan Activity</h3>
+            <Activity size={16} className="text-red-300" aria-hidden />
           </div>
           {total === 0 ? (
-            <p className="mt-8 text-center text-xs text-[#62647A]">Run a scan to view session score trends.</p>
+            <p className="mt-8 text-center text-xs text-[#91A3A0]">Run a scan to view session score trends.</p>
           ) : (
             <svg viewBox="0 0 280 105" className="mt-3 h-24 w-full" role="img" aria-label="Session scan score line graph">
               <line x1="10" y1="90" x2="270" y2="90" stroke="#D0C9E8" strokeWidth="1" />
               <line x1="10" y1="52" x2="270" y2="52" stroke="#D0C9E8" strokeDasharray="3 3" strokeWidth="1" />
               {points.length > 1 && (
-                <polyline fill="none" stroke="#7357C8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={points.join(' ')} />
+                <polyline fill="none" stroke="#38A89B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={points.join(' ')} />
               )}
               {points.map((pt, i) => {
                 const [cx, cy] = pt.split(',');
-                return <circle key={i} cx={cx} cy={cy} r="3.5" fill="#C74747" />;
+                return <circle key={i} cx={cx} cy={cy} r="3.5" fill="#f87171" />;
               })}
             </svg>
           )}
@@ -119,21 +119,21 @@ export default function DashboardCharts({ history = [] }) {
         {/* 3. Horizontal Bar Chart */}
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">Detected Categories</h3>
-            <BarChart3 size={16} className="text-[#187D70]" aria-hidden />
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">Detected Categories</h3>
+            <BarChart3 size={16} className="text-[#38A89B]" aria-hidden />
           </div>
           {topCats.length === 0 ? (
-            <p className="mt-8 text-center text-xs text-[#62647A]">No threat categories flagged in this session yet.</p>
+            <p className="mt-8 text-center text-xs text-[#91A3A0]">No threat categories flagged in this session yet.</p>
           ) : (
             <ul className="mt-3 space-y-2.5">
               {topCats.map((cat) => (
                 <li key={cat.id} className="text-xs">
-                  <div className="flex justify-between gap-2 text-[#252442]">
+                  <div className="flex justify-between gap-2 text-white">
                     <span className="truncate">{cat.label}</span>
                     <span className="font-semibold tabular-nums">{cat.count}</span>
                   </div>
-                  <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#DDF3EB]">
-                    <div className="h-full rounded-full bg-[#187D70]" style={{ width: `${(cat.count / maxCat) * 100}%` }} />
+                  <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#0D1B1C]">
+                    <div className="h-full rounded-full bg-[#267F76]" style={{ width: `${(cat.count / maxCat) * 100}%` }} />
                   </div>
                 </li>
               ))}

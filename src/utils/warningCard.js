@@ -90,7 +90,7 @@ export async function downloadWarningCard(result, lang = 'en') {
   ctx.lineWidth = 3;
   ctx.strokeRect(24, 24, W - 48, H - 48);
 
-  ctx.fillStyle = '#22d3ee';
+  ctx.fillStyle = '#38A89B';
   ctx.font = `bold 28px ${FONT_STACK}`;
   ctx.fillText(data.header, pad, 100);
 

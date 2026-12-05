@@ -74,27 +74,27 @@ export default function MessageScanner({ onRecordScan }) {
       <p className="mt-2 text-[#EAE8F5]">{t('msg.subtitle')}</p>
 
       <div className="mt-6" role="radiogroup" aria-label="Where did you receive it?">
-        <div className="inline-flex rounded-lg border border-[#D0C9E8] bg-[#F0ECFA] p-1">
+        <div className="inline-flex rounded-lg border border-[#267F76]/40 bg-[#0D1B1C] p-1">
           {CHANNELS.map((c) => (
             <button key={c} role="radio" aria-checked={channel === c} onClick={() => { setChannel(c); setResult(null); }}
-              className={`rounded-md px-4 py-1.5 text-sm transition-colors ${channel === c ? 'bg-brand-600 text-white' : 'text-[#62647A] hover:text-[#252442]'}`}>{c}</button>
+              className={`rounded-md px-4 py-1.5 text-sm transition-colors ${channel === c ? 'bg-brand-600 text-white' : 'text-[#91A3A0] hover:text-white'}`}>{c}</button>
           ))}
         </div>
       </div>
 
       <div className="glass-card relative mt-4 overflow-hidden rounded-2xl p-4 sm:p-5">
         {scanning && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#7357C8]/20 via-[#7357C8]/5 to-transparent scan-beam" aria-hidden="true">
-            <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#7357C8] to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#38A89B]/20 via-[#38A89B]/5 to-transparent scan-beam" aria-hidden="true">
+            <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#38A89B] to-transparent" />
           </div>
         )}
         <label htmlFor="msg" className="sr-only">Message text</label>
         <textarea id="msg" value={text} onChange={(e) => edit(e.target.value)} maxLength={5000} rows={7} spellCheck={false}
           placeholder={t('msg.placeholder')}
-          className="w-full resize-y rounded-xl border border-[#D0C9E8] bg-[#FFFFFF] p-4 text-[#252442] placeholder:text-[#62647A] focus:border-[#7357C8] focus:outline-none" />
+          className="w-full resize-y rounded-xl border border-[#267F76]/40 bg-[#FFFFFF] p-4 text-white placeholder:text-[#91A3A0] focus:border-[#38A89B] focus:outline-none" />
 
         {liveSensitive.length > 0 && (
-          <p className="mt-3 flex gap-2 rounded-lg border border-amber-400 bg-[#FFE5D8] px-3 py-2 text-sm text-amber-900"><AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden /> {t('msg.sensitiveWarn', { items: liveSensitive.map((s) => s.label.replace('Looks like ', '').replace(/^an? /, '')).join(', ') })}</p>
+          <p className="mt-3 flex gap-2 rounded-lg border border-amber-400 bg-amber-500/15 px-3 py-2 text-sm text-amber-200"><AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden /> {t('msg.sensitiveWarn', { items: liveSensitive.map((s) => s.label.replace('Looks like ', '').replace(/^an? /, '')).join(', ') })}</p>
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -102,21 +102,21 @@ export default function MessageScanner({ onRecordScan }) {
             <ScanSearch size={18} className={scanning ? 'animate-pulse' : ''} aria-hidden />
             {scanning ? t('msg.scanning') : t('msg.scan')}
           </button>
-          <button onClick={() => edit('')} disabled={!text || scanning} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] px-3.5 py-2.5 text-sm text-[#252442] transition-colors hover:border-[#187D70] disabled:opacity-40">
+          <button onClick={() => edit('')} disabled={!text || scanning} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] px-3.5 py-2.5 text-sm text-white transition-colors hover:border-[#267F76] disabled:opacity-40">
             <Trash2 size={16} aria-hidden /> {t('msg.clear')}
           </button>
-          <span className="ml-auto text-xs tabular-nums text-[#62647A]">{text.length}/5000</span>
+          <span className="ml-auto text-xs tabular-nums text-[#91A3A0]">{text.length}/5000</span>
         </div>
 
-        <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] p-3 text-xs text-[#62647A]">
+        <label className="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] p-3 text-xs text-[#91A3A0]">
           <input
             type="checkbox"
             checked={aiConsent}
             onChange={(e) => setAiConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-[#D0C9E8] bg-white text-[#7357C8] focus:ring-[#7357C8]"
+            className="mt-0.5 h-4 w-4 rounded border-[#267F76]/40 bg-[#091516] text-[#38A89B] focus:ring-[#38A89B]"
           />
           <span>
-            <strong className="text-[#252442]">{t('msg.aiConsentTitle')}</strong> — {t('msg.aiConsentDesc')}
+            <strong className="text-white">{t('msg.aiConsentTitle')}</strong> — {t('msg.aiConsentDesc')}
           </span>
         </label>
       </div>
@@ -124,7 +124,7 @@ export default function MessageScanner({ onRecordScan }) {
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="text-[#D0CBE0]">{t('msg.tryExample')}</span>
         {SAMPLES.map((s) => (
-          <button key={s.label} onClick={() => edit(s.text)} className="rounded-full border border-[#D0C9E8] bg-white px-3 py-1 text-[#62647A] hover:border-[#7357C8] hover:text-[#252442]">{s.label}</button>
+          <button key={s.label} onClick={() => edit(s.text)} className="rounded-full border border-[#267F76]/40 bg-[#091516] px-3 py-1 text-[#91A3A0] hover:border-[#38A89B] hover:text-white">{s.label}</button>
         ))}
       </div>
 

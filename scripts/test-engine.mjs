@@ -11,7 +11,8 @@ const CASES = [
   ['Shortened URL', () => analyzeUrl('http://bit.ly/3xYzAbC'), ['Medium', 'High']],
   ['Normal HTTPS URL', () => analyzeUrl('https://www.google.com/search?q=weather'), ['Low']],
   ['Misleading subdomain', () => analyzeUrl('https://hdfcbank.com.secure-login.xyz/verify'), ['High', 'Critical']],
-  ['IP-based URL', () => analyzeUrl('http://192.168.10.5/login'), ['High', 'Critical']],
+  ['IP-based URL (private)', () => analyzeUrl('http://192.168.10.5/login'), ['Low', 'Medium']],
+  ['IP-based URL (public)', () => analyzeUrl('http://45.33.32.156/login'), ['High', 'Critical']],
   ['Official bank URL', () => analyzeUrl('https://www.sbi.co.in'), ['Low']],
   ['Invalid URL', () => analyzeUrl('not a url'), ['ERROR']],
   ['Invalid scheme', () => analyzeUrl('javascript:alert(1)'), ['ERROR']],
@@ -32,6 +33,14 @@ const CASES = [
   ['Genuine Hindi OTP', () => analyzeMessage('आपके खाते से 500 रुपये के लेनदेन के लिए ओटीपी 492018 है। इसे किसी को न बताएं।'), ['Low']],
   ['Genuine Kannada warning', () => analyzeMessage('ಎಚ್ಚರಿಕೆ: ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಒಟಿಪಿ ಅಥವಾ ಪಿನ್ ಕೇಳುವುದಿಲ್ಲ. ಯಾರಿಗೂ ಹೇಳಬೇಡಿ.'), ['Low']],
   ['Harmless multilingual', () => analyzeMessage('Namaste Priya, kal 5 baje milte hain. Dinner ke baad sigona!'), ['Low']],
+  ['Typosquatting mucrosoft', () => analyzeUrl('https://mucrosoft.com'), ['High', 'Critical']],
+  ['Substitution micros0ft', () => analyzeUrl('https://micros0ft.com'), ['High', 'Critical']],
+  ['Missing char microsft', () => analyzeUrl('https://microsft.com'), ['High', 'Critical']],
+  ['Official microsoft.com', () => analyzeUrl('https://microsoft.com'), ['Low']],
+  ['Brand subdomain spoof', () => analyzeUrl('https://microsoft.fake-login.com'), ['High', 'Critical']],
+  ['Official Google & Amazon', () => analyzeUrl('https://www.amazon.in/dp/B000'), ['Low']],
+  ['Random unrelated domain', () => analyzeUrl('https://sunnybakery.org/menu'), ['Medium']],
+  ['Unicode homograph domain', () => analyzeUrl('https://аррӏе.com'), ['High', 'Critical']],
 ];
 
 let fail = 0;

@@ -61,7 +61,7 @@ function ExposureGauge({ score, color, animate }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-3xl font-bold tabular-nums text-white">{displayScore ?? '?'}</span>
-        <span className="text-[11px] text-[#62647A]">{score == null ? 'N/A' : '/ 100'}</span>
+        <span className="text-[11px] text-[#91A3A0]">{score == null ? 'N/A' : '/ 100'}</span>
       </div>
     </div>
   );
@@ -98,9 +98,9 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
 
   if (skipped) {
     return (
-      <div className="glass-card rounded-2xl p-4 text-xs text-[#62647A] flex items-center justify-between gap-3">
+      <div className="glass-card rounded-2xl p-4 text-xs text-[#91A3A0] flex items-center justify-between gap-3">
         <span>{t('exposure.skipped')}</span>
-        <button type="button" onClick={() => setSkipped(false)} className="min-h-[44px] font-semibold text-[#7357C8] hover:text-[#7357C8]">
+        <button type="button" onClick={() => setSkipped(false)} className="min-h-[44px] font-semibold text-[#38A89B] hover:text-[#38A89B]">
           {t('exposure.reopen')}
         </button>
       </div>
@@ -115,12 +115,12 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
   return (
     <section aria-label="Interactive scam exposure assessment" className="glass-card rounded-2xl p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-base font-semibold text-[#252442]">
-          <ClipboardCheck size={18} className="text-[#7357C8]" aria-hidden />
+        <h3 className="flex items-center gap-2 text-base font-semibold text-white">
+          <ClipboardCheck size={18} className="text-[#38A89B]" aria-hidden />
           {t('exposure.title')}
         </h3>
         {!submitted && (
-          <span className="text-xs tabular-nums text-[#62647A]">
+          <span className="text-xs tabular-nums text-[#91A3A0]">
             {t('exposure.progress', { count: answeredCount, total: questions.length })}
           </span>
         )}
@@ -128,11 +128,11 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
 
       {!submitted ? (
         <div className="mt-4 space-y-4">
-          <p className="text-xs text-[#62647A]">{t('exposure.note')}</p>
+          <p className="text-xs text-[#91A3A0]">{t('exposure.note')}</p>
           <div className="space-y-3">
             {questions.map((q, idx) => (
-              <div key={q.id} className="rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] p-3.5">
-                <p className="text-sm font-medium text-[#252442]">{idx + 1}. {t(`exposure.q.${q.id}`)}</p>
+              <div key={q.id} className="rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] p-3.5">
+                <p className="text-sm font-medium text-white">{idx + 1}. {t(`exposure.q.${q.id}`)}</p>
                 <div className="mt-2.5 flex flex-wrap gap-2" role="radiogroup" aria-label={t(`exposure.q.${q.id}`)}>
                   {OPTIONS.map((opt) => {
                     const active = answers[q.id] === opt.value;
@@ -143,7 +143,7 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
                         role="radio"
                         aria-checked={active}
                         onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.value }))}
-                        className={`min-h-[44px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${active ? 'bg-brand-600 text-white ring-1 ring-cyan-400/50' : 'border border-[#D0C9E8] bg-[#DDF3EB] text-[#62647A] hover:border-cyan-400/40 hover:text-[#252442]'}`}
+                        className={`min-h-[44px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${active ? 'bg-brand-600 text-white ring-1 ring-cyan-400/50' : 'border border-[#267F76]/40 bg-[#0D1B1C] text-[#91A3A0] hover:border-cyan-400/40 hover:text-white'}`}
                       >
                         {t(`exposure.opt.${opt.value}`)}
                       </button>
@@ -158,14 +158,14 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
               type="button"
               disabled={answeredCount === 0}
               onClick={handleSubmit}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-4 py-2 text-xs font-semibold text-[#252442] shadow-md shadow-brand-500/20 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#38A89B] text-[#050909] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-brand-500/20 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t('exposure.submit')}
             </button>
             <button
               type="button"
               onClick={() => setSkipped(true)}
-              className="min-h-[44px] rounded-xl border border-[#D0C9E8] px-3.5 py-2 text-xs text-[#62647A] hover:border-slate-500 hover:text-[#252442]"
+              className="min-h-[44px] rounded-xl border border-[#267F76]/40 px-3.5 py-2 text-xs text-[#91A3A0] hover:border-slate-500 hover:text-white"
             >
               {t('exposure.skip')}
             </button>
@@ -179,7 +179,7 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
         >
           {shouldAnimate && (
             <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cyan-400/20 via-cyan-400/5 to-transparent scan-sweep-once" aria-hidden="true">
-              <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_#22d3ee]" />
+              <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_#38A89B]" />
             </div>
           )}
 
@@ -192,7 +192,7 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
                   <RiskIcon size={24} aria-hidden />
                   {t('result.riskSuffix', { level: t(`level.${result?.level || 'Inconclusive'}`) })}
                 </p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#7357C8]">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#38A89B]">
                   {t('exposure.reportedLabel', { level: t(`exposure.level.${assessment.exposureLevel}`) })}
                 </p>
               </div>
@@ -200,7 +200,7 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="min-h-[44px] rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] px-4 py-2 text-xs font-semibold text-[#252442] transition-colors hover:border-cyan-400/50 hover:text-[#252442]"
+              className="min-h-[44px] rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:text-white"
             >
               {t('exposure.change')}
             </button>
@@ -209,20 +209,20 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
           {/* Separate Exposure Summary & Warning Signs Panels */}
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <div className="glass-card rounded-xl p-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#7357C8]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#38A89B]">
                 {t('exposure.reportedLabel', { level: t(`exposure.level.${assessment.exposureLevel}`) })}
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#252442]">
+              <p className="mt-2 text-sm leading-relaxed text-white">
                 {assessment.summaryKey ? t(assessment.summaryKey, assessment.summaryVars) : assessment.summary}
               </p>
             </div>
             <div className="glass-card rounded-xl p-4">
-              <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A96816]">
+              <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
                 <AlertTriangle size={14} aria-hidden />
                 {t('result.warningsTitle')}
               </h4>
               {result?.warnings?.length ? (
-                <ul className="mt-2 space-y-1.5 text-sm text-[#252442]">
+                <ul className="mt-2 space-y-1.5 text-sm text-white">
                   {result.warnings.slice(0, 3).map((w) => {
                     const k = `signal.${w.id}.label`;
                     const tr = t(k);
@@ -230,7 +230,7 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
                   })}
                 </ul>
               ) : (
-                <p className="mt-2 text-sm text-[#62647A]">{t('result.noWarnings')}</p>
+                <p className="mt-2 text-sm text-[#91A3A0]">{t('result.noWarnings')}</p>
               )}
             </div>
           </div>
@@ -238,22 +238,22 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
           {/* Recommended Actions */}
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <div className="glass-card rounded-xl p-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#A96816]">{t('exposure.immediate')}</h4>
-              <ul className="mt-2.5 space-y-2 text-sm text-[#252442]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-300">{t('exposure.immediate')}</h4>
+              <ul className="mt-2.5 space-y-2 text-sm text-white">
                 {(assessment.immediateActionKeys?.length ? assessment.immediateActionKeys.map((k) => t(k)) : assessment.immediateActions).map((a) => (
                   <li key={a} className="flex gap-2">
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#7357C8]" aria-hidden />
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#38A89B]" aria-hidden />
                     <span className="break-words">{a}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="glass-card rounded-xl p-4">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">{t('exposure.next')}</h4>
-              <ul className="mt-2.5 space-y-2 text-sm text-[#62647A]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">{t('exposure.next')}</h4>
+              <ul className="mt-2.5 space-y-2 text-sm text-[#91A3A0]">
                 {(assessment.nextStepKeys?.length ? assessment.nextStepKeys.map((k) => t(k)) : assessment.nextSteps).map((s) => (
                   <li key={s} className="flex gap-2">
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#62647A]" aria-hidden />
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#91A3A0]" aria-hidden />
                     <span className="break-words">{s}</span>
                   </li>
                 ))}
@@ -275,14 +275,14 @@ export default function ExposureAssessment({ scanType, scannerType = 'message', 
                 href="https://cybercrime.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/40 bg-[#DDF3EB] px-4 py-2 text-xs font-semibold text-[#7357C8] hover:border-cyan-400/70 hover:text-[#252442]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/40 bg-[#0D1B1C] px-4 py-2 text-xs font-semibold text-[#38A89B] hover:border-cyan-400/70 hover:text-white"
               >
                 <ExternalLink size={15} aria-hidden />
                 cybercrime.gov.in
               </a>
               <a
                 href="#emergency"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-red-500/40 px-4 py-2 text-xs font-semibold text-red-900 hover:bg-red-500/20"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-red-500/40 px-4 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/20"
               >
                 <ShieldAlert size={15} aria-hidden />
                 {t('exposure.emergencyCta')}

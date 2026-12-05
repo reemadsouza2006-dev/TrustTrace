@@ -22,7 +22,7 @@ function Gauge({ score, color }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-4xl font-semibold tabular-nums text-white">{score ?? '?'}</span>
-        <span className="text-xs text-[#62647A]">{score == null ? 'no score' : 'out of 100'}</span>
+        <span className="text-xs text-[#91A3A0]">{score == null ? 'no score' : 'out of 100'}</span>
       </div>
     </div>
   );
@@ -75,7 +75,7 @@ function VoiceControls({ result }) {
   }, [activeId]);
 
   if (!supported) {
-    return <p className="mt-3 text-xs text-[#62647A]">{t('speech.unavailable')}</p>;
+    return <p className="mt-3 text-xs text-[#91A3A0]">{t('speech.unavailable')}</p>;
   }
 
   return (
@@ -85,7 +85,7 @@ function VoiceControls({ result }) {
           type="button"
           onClick={play}
           aria-label={t('speech.readResults')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/35 bg-[#DDF3EB] px-3.5 py-2 text-xs font-semibold text-[#7357C8] transition-colors hover:border-cyan-400/70 hover:text-[#252442]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/50 bg-[#0D1B1C] px-3.5 py-2 text-xs font-semibold text-[#38A89B] transition-colors hover:border-cyan-400/70 hover:text-white"
         >
           <Volume2 size={15} aria-hidden /> {t('speech.readResults')}
         </button>
@@ -95,7 +95,7 @@ function VoiceControls({ result }) {
           type="button"
           onClick={pause}
           aria-label={t('speech.pause')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/35 bg-[#DDF3EB] px-3.5 py-2 text-xs font-semibold text-[#7357C8] hover:border-cyan-400/70"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/50 bg-[#0D1B1C] px-3.5 py-2 text-xs font-semibold text-[#38A89B] hover:border-cyan-400/70"
         >
           <Pause size={15} aria-hidden /> {t('speech.pause')}
         </button>
@@ -105,7 +105,7 @@ function VoiceControls({ result }) {
           type="button"
           onClick={resume}
           aria-label={t('speech.resume')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/35 bg-[#DDF3EB] px-3.5 py-2 text-xs font-semibold text-[#7357C8] hover:border-cyan-400/70"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/50 bg-[#0D1B1C] px-3.5 py-2 text-xs font-semibold text-[#38A89B] hover:border-cyan-400/70"
         >
           <Play size={15} aria-hidden /> {t('speech.resume')}
         </button>
@@ -115,7 +115,7 @@ function VoiceControls({ result }) {
           type="button"
           onClick={stop}
           aria-label={t('speech.stop')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] px-3.5 py-2 text-xs font-semibold text-[#62647A] hover:border-slate-500 hover:text-[#252442]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] px-3.5 py-2 text-xs font-semibold text-[#91A3A0] hover:border-slate-500 hover:text-white"
         >
           <Square size={14} aria-hidden /> {t('speech.stop')}
         </button>
@@ -123,9 +123,9 @@ function VoiceControls({ result }) {
       <span className="sr-only" aria-live="polite">
         {status === 'playing' ? t('speech.playing') : status === 'paused' ? t('speech.paused') : ''}
       </span>
-      {loadingVoices && <span className="text-xs text-[#7357C8]">{t('speech.checkingVoices')}</span>}
-      {noVoice && <span className="text-xs text-[#A96816]">{t('speech.noVoice')} {t('speech.noVoiceHint')}</span>}
-      {error && <span className="text-xs text-[#A96816]">{t('speech.error')}</span>}
+      {loadingVoices && <span className="text-xs text-[#38A89B]">{t('speech.checkingVoices')}</span>}
+      {noVoice && <span className="text-xs text-amber-300">{t('speech.noVoice')} {t('speech.noVoiceHint')}</span>}
+      {error && <span className="text-xs text-amber-300">{t('speech.error')}</span>}
     </div>
   );
 }
@@ -168,10 +168,10 @@ export default function ResultCard({ result, aiAnalysis = null, aiLoading = fals
   return (
     <section aria-live="polite" className="mt-8 space-y-4">
       {result.sensitive?.length > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-[#FFE5D8]0/10 p-4 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/150/10 p-4 text-sm text-amber-200">
           <p className="flex items-center gap-2 font-medium"><AlertTriangle size={16} aria-hidden /> {t('result.sensitiveTitle')}</p>
-          <ul className="mt-1 list-inside list-disc text-amber-900">{result.sensitive.map((s) => <li key={s.id}>{s.label}</li>)}</ul>
-          <p className="mt-2 text-amber-900">{t('result.sensitiveNote')}</p>
+          <ul className="mt-1 list-inside list-disc text-amber-200">{result.sensitive.map((s) => <li key={s.id}>{s.label}</li>)}</ul>
+          <p className="mt-2 text-amber-200">{t('result.sensitiveNote')}</p>
         </div>
       )}
 
@@ -180,15 +180,25 @@ export default function ResultCard({ result, aiAnalysis = null, aiLoading = fals
           <Gauge score={result.score} color={st.color} />
           <div className="text-center sm:text-left">
             <p className={`inline-flex items-center gap-2 text-2xl font-semibold ${st.text}`}><Icon size={24} aria-hidden /> {t('result.riskSuffix', { level: levelLabel })}</p>
-            <p className="mt-1 text-[#252442]">{summaryText}</p>
-            <p className="mt-2 text-sm text-[#62647A]">{result.explanation}</p>
-            <p className="mt-2 text-xs text-[#62647A]">{t('result.indicativeNote')}</p>
+            <p className="mt-1 text-white">{summaryText}</p>
+            <p className="mt-2 text-sm text-[#91A3A0]">{result.explanation}</p>
+            <p className="mt-2 text-xs text-[#91A3A0]">{t('result.indicativeNote')}</p>
+            {result.officialDomain && (
+              <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
+                <span className="rounded-full border border-[#267F76]/40 bg-[#091516] px-2.5 py-0.5 text-xs font-medium text-white">
+                  {t('url.officialDomain')}: <strong>{t(`url.official.${result.officialDomain}`)}</strong>
+                </span>
+                <span className="rounded-full border border-[#267F76]/40 bg-[#091516] px-2.5 py-0.5 text-xs font-medium text-white">
+                  {t('url.brandImp')}: <strong>{t(`url.brandImp.${result.brandImpersonation}`)}</strong>
+                </span>
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <VoiceControls result={result} />
               <button
                 type="button"
                 onClick={() => downloadWarningCard(result, lang)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-400/35 bg-[#DDF3EB] px-3.5 py-2 text-xs font-semibold text-[#7357C8] transition-colors hover:border-cyan-400/70 hover:text-[#252442]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#267F76]/50 bg-[#0D1B1C] px-3.5 py-2 text-xs font-semibold text-[#38A89B] transition-colors hover:border-cyan-400/70 hover:text-white"
               >
                 <Download size={15} aria-hidden /> {t('result.downloadCard')}
               </button>
@@ -201,8 +211,8 @@ export default function ResultCard({ result, aiAnalysis = null, aiLoading = fals
         <dl className="glass-card grid gap-x-6 gap-y-2 rounded-2xl p-4 text-sm sm:grid-cols-[auto_1fr]">
           {result.facts.map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="text-[#62647A]">{k}</dt>
-              <dd className="break-all text-[#252442]">{v}</dd>
+              <dt className="text-[#91A3A0]">{k}</dt>
+              <dd className="break-all text-white">{v}</dd>
             </div>
           ))}
         </dl>
@@ -210,27 +220,27 @@ export default function ResultCard({ result, aiAnalysis = null, aiLoading = fals
 
       <div className="grid gap-4 md:grid-cols-2">
         <div data-speech-id="warnings" className="glass-card rounded-2xl p-5">
-          <h3 className="flex items-center gap-2 font-medium text-[#252442]"><AlertTriangle size={16} className="text-[#A96816]" aria-hidden /> {t('result.warningsTitle')}</h3>
+          <h3 className="flex items-center gap-2 font-medium text-white"><AlertTriangle size={16} className="text-amber-300" aria-hidden /> {t('result.warningsTitle')}</h3>
           {result.warnings.length === 0 ? (
-            <p className="mt-2 flex gap-2 text-sm text-[#62647A]"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#187D70]" aria-hidden /> {t('result.noWarnings')}</p>
+            <p className="mt-2 flex gap-2 text-sm text-[#91A3A0]"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#38A89B]" aria-hidden /> {t('result.noWarnings')}</p>
           ) : (
             <ul className="mt-3 space-y-3">
               {result.warnings.map((w) => (
                 <li key={w.id} className="text-sm">
-                  <p className="font-medium text-[#252442]">{sigLabel(w)}</p>
-                  <p className="text-[#62647A]">{sigDetail(w)}</p>
+                  <p className="font-medium text-white">{sigLabel(w)}</p>
+                  <p className="text-[#91A3A0]">{sigDetail(w)}</p>
                 </li>
               ))}
             </ul>
           )}
         </div>
         <div data-speech-id="actions" className="glass-card rounded-2xl p-5">
-          <h3 className="flex items-center gap-2 font-medium text-[#252442]"><ListChecks size={16} className="text-brand-400" aria-hidden /> {t('result.actionsTitle')}</h3>
+          <h3 className="flex items-center gap-2 font-medium text-white"><ListChecks size={16} className="text-brand-400" aria-hidden /> {t('result.actionsTitle')}</h3>
           <ul className="mt-3 space-y-3">
             {result.actions.map((a) => {
               const key = ACTION_KEY_MAP[a];
               return (
-                <li key={a} className="flex gap-2 text-sm text-[#252442]">
+                <li key={a} className="flex gap-2 text-sm text-white">
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-400" aria-hidden />
                   <span>{key ? t(key) : a}</span>
                 </li>
@@ -241,53 +251,53 @@ export default function ResultCard({ result, aiAnalysis = null, aiLoading = fals
       </div>
 
       {aiLoading && (
-        <div className="glass-card rounded-2xl p-4 text-sm text-[#7357C8]" role="status">
+        <div className="glass-card rounded-2xl p-4 text-sm text-[#38A89B]" role="status">
           {t('result.aiLoading')}
         </div>
       )}
 
       {aiError && (
-        <div className="rounded-xl border border-amber-500/35 bg-[#FFE5D8]0/10 p-4 text-sm text-amber-900" role="status">
+        <div className="rounded-xl border border-amber-500/35 bg-amber-500/150/10 p-4 text-sm text-amber-200" role="status">
           <p className="font-medium">{t('result.aiUnavailableTitle')}</p>
-          <p className="mt-1 text-amber-900">{aiError} {t('result.aiUnavailableSuffix')}</p>
+          <p className="mt-1 text-amber-200">{aiError} {t('result.aiUnavailableSuffix')}</p>
         </div>
       )}
 
       {aiAnalysis && (
-        <div className="glass-card rounded-2xl border-cyan-400/30 p-5">
+        <div className="glass-card rounded-2xl border-[#267F76]/45 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-base font-semibold text-[#252442]">{t('result.aiTitle')}</h3>
+            <h3 className="text-base font-semibold text-white">{t('result.aiTitle')}</h3>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-medium text-[#7357C8]">
+              <span className="rounded-full border border-[#267F76]/45 bg-[#267F76]/20 px-2.5 py-0.5 font-medium text-[#38A89B]">
                 {t('result.aiRisk', { level: aiAnalysis.risk_level })}
               </span>
-              <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-0.5 font-medium text-violet-300">
+              <span className="rounded-full border border-[#203536] bg-[#122223] px-2.5 py-0.5 font-medium text-[#91A3A0]">
                 {t('result.aiConfidence', { conf: aiAnalysis.confidence })}
               </span>
             </div>
           </div>
-          <p className="mt-2 text-sm text-[#252442]"><strong className="text-[#252442]">{t('result.aiIntent')}</strong> {aiAnalysis.intent}</p>
+          <p className="mt-2 text-sm text-white"><strong className="text-white">{t('result.aiIntent')}</strong> {aiAnalysis.intent}</p>
           {aiAnalysis.evidence?.length > 0 && (
             <div className="mt-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">{t('result.aiEvidence')}</p>
-              <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-[#62647A]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">{t('result.aiEvidence')}</p>
+              <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-[#91A3A0]">
                 {aiAnalysis.evidence.map((e, i) => <li key={i}>{e}</li>)}
               </ul>
             </div>
           )}
           {aiAnalysis.recommended_actions?.length > 0 && (
             <div className="mt-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#62647A]">{t('result.aiActions')}</p>
-              <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-[#252442]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#91A3A0]">{t('result.aiActions')}</p>
+              <ul className="mt-1 list-inside list-disc space-y-1 text-sm text-white">
                 {aiAnalysis.recommended_actions.map((a, i) => <li key={i}>{a}</li>)}
               </ul>
             </div>
           )}
-          <p className="mt-3 text-xs text-[#62647A]">{aiAnalysis.limitations}</p>
+          <p className="mt-3 text-xs text-[#91A3A0]">{aiAnalysis.limitations}</p>
         </div>
       )}
 
-      <p className="flex gap-2 rounded-xl border border-[#D0C9E8] bg-[#DDF3EB] p-4 text-xs leading-relaxed text-[#62647A]">
+      <p className="flex gap-2 rounded-xl border border-[#267F76]/40 bg-[#0D1B1C] p-4 text-xs leading-relaxed text-[#91A3A0]">
         <Info size={14} className="mt-0.5 shrink-0" aria-hidden /> {result.disclaimer}
       </p>
     </section>
